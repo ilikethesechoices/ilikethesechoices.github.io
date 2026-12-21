@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Random picker</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/x-icon" href="https://sprites.neocities.org/choice/picker.ico">
+  <!-- Geminislop -->
+  <!-- Free images https://free-game-assets.itch.io license https://craftpix.net/file-licenses/ -->
+</head>
+
+<body>
+  <div id="randomizer">
+    <form id="placeholder-text">
+      <fieldset>
+        <legend>/vg/tard-friendly form</legend>
+        <label for="jsonInput">Paste the JSON from "Random pick"</label>
+        <textarea id="jsonInput" rows="6" required></textarea>
+        <hr>
+        <label><input type="checkbox" id="useCutoffInput"> Use a cutoff</label>
+        <fieldset id="cutoffFields" hidden disabled>
+          <label for="cutoffIdInput">Cutoff post number (optional)</label>
+          <input type="number" id="cutoffIdInput" min="1">
+          <label for="cutoffCountInput">Cutoff post count (750 if blank, ignored if a number is set above)</label>
+          <input type="number" id="cutoffCountInput" placeholder="750" min="1">
+        </fieldset>
+        <label for="seedInput">Custom seed (optional, 0 to 999999999)</label>
+        <input type="number" id="seedInput" min="0" max="999999999" step="1">
+        <hr>
+        <div id="share" hidden>
+          <a id="shareLink" target="_blank" rel="noopener">Open spin</a>
+          <button type="button" id="copyButton">Copy link</button>
+          <span id="linkInfo"></span>
+        </div>
+        <p id="errorText" role="alert"></p>
+      </fieldset>
+    </form>
+    <div id="bottom-text">
+      <p>Paste the JSON to get a link that plays the same spin for anyone who opens it.</p>
+    </div>
+    <div id="secret-text">
+      <p>Secret parameters:</p>
+      <ul>
+        <li><code>?skip=true</code> skip the animations</li>
+        <li><code>?bg=</code> background image; catbox shorthand:yes</li>
+      </ul>
+    </div>
+  </div>
+
+  <script src="avatar.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
